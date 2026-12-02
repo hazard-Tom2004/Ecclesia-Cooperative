@@ -31,6 +31,11 @@ export function TrainingCatalog() {
         </article>
       </div>
 
+      <a className="training-proposal-download" href="/ecclesia-training-proposal.pdf" download data-reveal>
+        <span><small>READ THE FULL DOCUMENT</small><strong>Download the ASSETS training proposal (PDF)</strong><span>Review the scheme background, objectives and proposed implementation.</span></span>
+        <span className="training-proposal-download-action">Download PDF <ArrowDown size={16} /></span>
+      </a>
+
       <div className="training-modules-heading"><div><Eyebrow>Eight areas of learning</Eyebrow><h3>Explore the proposed modules</h3></div><span className="training-hint"><ArrowDown size={15} /> Select a topic to see what it covers</span></div>
       <div className="training-module-grid">
         {modules.map((module, index) => <details className="training-module" key={module.title} data-reveal>

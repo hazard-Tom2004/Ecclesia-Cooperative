@@ -5,7 +5,7 @@ import { ArrowRight, Menu, X, Leaf, MapPin, Phone, Mail } from "@/components/ico
 import { useState } from "react";
 
 const links = [
-  ["About", "/about"], ["What we do", "/services"], ["Membership", "/membership"], ["Contact", "/contact"],
+  ["Home", "/"], ["About", "/about"], ["What we do", "/services"], ["Our Activities", "/activities"], ["Contact", "/contact"],
 ] as const;
 
 export function Header() {

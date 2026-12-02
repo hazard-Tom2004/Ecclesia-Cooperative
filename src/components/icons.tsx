@@ -18,3 +18,4 @@ export const Phone = (p: Props) => <Icon {...p}><path d="M22 16.9v3a2 2 0 0 1-2.
 export const Mail = (p: Props) => <Icon {...p}><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6" /></Icon>;
 export const Check = (p: Props) => <Icon {...p}><path d="m5 12 4 4L19 6" /></Icon>;
 export const Upload = (p: Props) => <Icon {...p}><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4" /></Icon>;
+export const Play = (p: Props) => <Icon {...p} fill="currentColor" stroke="none"><path d="M7 4.8c0-.78.85-1.26 1.52-.86l11.1 6.7a1.58 1.58 0 0 1 0 2.72l-11.1 6.7A1 1 0 0 1 7 19.2V4.8Z" /></Icon>;
