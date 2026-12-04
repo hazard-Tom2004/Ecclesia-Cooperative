@@ -80,6 +80,14 @@ export default function ContactPage() {
                 </span>
               </span>
             </div>
+            <div className="contact-options-location">
+              <span className="contact-icon"><MapPin size={19} /></span>
+              <span>
+                <small>PROJECT SUPERVISOR</small>
+                <strong>Dr. Ngozi F. Anurudu</strong>
+                <span className="contact-subcopy">Room 310, Animal Science department, Faculty of Agriculture, University of Ibadan</span>
+              </span>
+            </div>
           </div>
         </div>
       </section>

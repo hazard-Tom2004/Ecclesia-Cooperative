@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/cairo";
 import "./globals.css";
 import "./typography.css";
+import "./site-adjustments.css";
 import { Footer, Header } from "@/components/site-shell";
 import { RevealObserver } from "@/components/reveal-observer";
 import { ScrollProgress } from "@/components/motion-ui";
