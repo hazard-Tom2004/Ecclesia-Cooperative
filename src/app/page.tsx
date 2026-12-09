@@ -9,25 +9,22 @@ import {
   Handshake,
   Leaf,
 } from "@/components/icons";
-import { ButtonLink, Eyebrow, SectionHeading } from "@/components/ui";
+import { Eyebrow, SectionHeading } from "@/components/ui";
 import { HoverCard } from "@/components/motion-ui";
 
 const focus = [
   {
     icon: Sprout,
-    no: "01",
     title: "Integrated farming",
     body: "Bring crops, forage and livestock together, making better use of farm resources and by-products.",
   },
   {
     icon: BookOpen,
-    no: "02",
     title: "Farm-to-market skills",
     body: "Build practical production skills and learn how processing can add value to agricultural products.",
   },
   {
     icon: Handshake,
-    no: "03",
     title: "Agribusiness growth",
     body: "Explore enterprise planning, financial skills and cooperative support for a stronger farm business.",
   },
@@ -53,9 +50,6 @@ export default function HomePage() {
               through agriculture.
             </p>
             <div className="hero-actions">
-              <ButtonLink href="/membership" variant="light">
-                Grow with us
-              </ButtonLink>
               <Link className="hero-secondary" href="/about">
                 Discover Ecclesia <ArrowRight size={16} />
               </Link>
@@ -87,12 +81,12 @@ export default function HomePage() {
         <div className="container intro-layout">
           <div className="intro-side" data-reveal>
             <span className="intro-index">
-              ECCLESIA <span>—</span> 01
+              ECCLESIA
             </span>
             <div className="intro-mark">
               <img src="/logo.jpg" alt="Ecclesia Cooperative emblem" />
             </div>
-            <span className="intro-side-label">ROOTED IN COMMUNITY</span>
+            <span className="intro-side-label">Wealth Creation, the Logical Conclusion of Animal Production</span>
           </div>
           <div className="intro-copy" data-reveal>
             <Eyebrow>Who we are</Eyebrow>
@@ -114,7 +108,7 @@ export default function HomePage() {
               participation, we aim to empower Nigerians to grow sustainable
               agricultural livelihoods.
             </p>
-            <ButtonLink href="/about">Get to know us</ButtonLink>
+            <p className="home-motto">Wealth Creation, the Logical Conclusion of Animal Production</p>
           </div>
         </div>
       </section>
@@ -126,10 +120,9 @@ export default function HomePage() {
             body="We connect practical agricultural interests with learning, cooperation and opportunities to take part."
           />
           <div className="focus-grid">
-            {focus.map(({ icon: Icon, no, title, body }) => (
-              <HoverCard className="focus-card" key={no}>
+            {focus.map(({ icon: Icon, title, body }) => (
+              <HoverCard className="focus-card" key={title}>
                 <div className="focus-top">
-                  <span className="focus-number">{no} / 03</span>
                   <span className="focus-icon">
                     <Icon size={19} />
                   </span>
@@ -158,9 +151,7 @@ export default function HomePage() {
               cooperative development, learning and shared experience can help
               you take a practical next step.
             </p>
-            <ButtonLink href="/training" variant="light">
-              Explore training
-            </ButtonLink>
+            <Link className="hero-secondary" href="/training">Explore training <ArrowRight size={16} /></Link>
           </div>
           <div className="learning-aside" data-reveal>
             <span>
@@ -181,11 +172,7 @@ export default function HomePage() {
               <br />
               <em>Let’s grow from there.</em>
             </h2>
-            <p>
-              Learn about Ecclesia, explore the proposed training, or get in
-              touch with the cooperative.
-            </p>
-            <ButtonLink href="/membership">Join the cooperative</ButtonLink>
+            <p>Contact us.</p>
           </div>
         </div>
       </section>
@@ -199,9 +186,6 @@ export default function HomePage() {
               with <em>working together.</em>
             </h2>
           </div>
-          <ButtonLink href="/membership" variant="light">
-            Explore membership
-          </ButtonLink>
         </div>
       </section>
     </>

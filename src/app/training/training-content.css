@@ -1,0 +1,15 @@
+.training-section-heading { max-width: 790px; margin: 0 auto 42px; text-align: center; }
+.training-section-heading h2 { margin: 12px 0 15px; color: var(--deep); font-size: clamp(2.1rem, 4.5vw, 3.5rem); line-height: 1.08; }
+.training-section-heading > p { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: 1.08rem; line-height: 1.75; }
+.training-feature-video { position: relative; overflow: hidden; border-radius: 22px; background: #10271f; box-shadow: 0 24px 70px #10271f24; }
+.training-feature-video video { display: block; width: 100%; max-height: 680px; aspect-ratio: 16 / 9; object-fit: cover; }
+.training-feature-video > span { position: absolute; left: 20px; top: 20px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #ffffff55; border-radius: 99px; color: white; background: #10271fba; font-size: .72rem; letter-spacing: .08em; }
+.training-proposal { background: #f4f5ef; }
+.proposal-document { display: grid; gap: 20px; }
+.proposal-page { max-width: 920px; margin-inline: auto; padding: clamp(24px, 5vw, 54px); border: 1px solid #173d2e16; border-radius: 18px; background: #fff; box-shadow: 0 14px 45px #10271f0b; }
+.proposal-page h3 { margin: 26px 0 12px; color: #315d42; font-size: .98rem; line-height: 1.45; letter-spacing: .055em; }
+.proposal-page h3:first-child { margin-top: 0; }
+.proposal-page p { margin: 0 0 15px; color: #3e4a42; font-size: 1rem; line-height: 1.78; }
+.proposal-page p:last-child { margin-bottom: 0; }
+.training-application-panel { max-width: 1040px; margin: 46px auto 0; }
+@media (max-width: 640px) { .training-feature-video { border-radius: 14px; } .proposal-page { padding: 23px 20px; border-radius: 14px; } .proposal-page p { font-size: .97rem; } }

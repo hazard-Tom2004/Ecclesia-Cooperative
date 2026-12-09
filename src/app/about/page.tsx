@@ -9,7 +9,7 @@ import {
   Play,
   Sprout,
 } from "@/components/icons";
-import { ButtonLink, Eyebrow } from "@/components/ui";
+import { Eyebrow } from "@/components/ui";
 import { HoverCard } from "@/components/motion-ui";
 import "./activities.css";
 
@@ -18,21 +18,18 @@ export const metadata: Metadata = { title: "About Ecclesia" };
 const focus = [
   {
     icon: Sprout,
-    no: "01",
     title: "Crop production",
     tag: "GROWING FOOD & OPPORTUNITY",
     body: "Develop practical interests in food and fodder crops, market gardening, plantation crops and sustainable growing methods.",
   },
   {
     icon: BookOpen,
-    no: "02",
     title: "Livestock & agricultural learning",
     tag: "KNOWLEDGE FOR THE WORK",
     body: "Explore livestock production and build knowledge through practical agricultural learning and shared experience.",
   },
   {
     icon: Handshake,
-    no: "03",
     title: "Cooperation & processing",
     tag: "PROGRESS THROUGH PARTICIPATION",
     body: "Learn, work and share ideas together, while exploring how processing can add value to farm produce.",
@@ -96,7 +93,6 @@ export default function AboutPage() {
               create wealth through shared knowledge, practical work and
               cooperative progress.
             </p>
-            <ButtonLink href="/training">Explore training</ButtonLink>
           </div>
         </div>
       </section>
@@ -112,9 +108,8 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="service-list">
-            {focus.map(({ icon: Icon, no, title, tag, body }) => (
-              <HoverCard className="service-row" key={no}>
-                <span className="service-no">{no}</span>
+            {focus.map(({ icon: Icon, title, tag, body }) => (
+              <HoverCard className="service-row" key={title}>
                 <span className="service-icon">
                   <Icon size={24} />
                 </span>
@@ -123,11 +118,7 @@ export default function AboutPage() {
                   <h3>{title}</h3>
                   <p>{body}</p>
                 </div>
-                <Link
-                  href="/training"
-                  className="service-arrow"
-                  aria-label={`Explore training in ${title}`}
-                >
+                <Link href="/training" className="service-arrow" aria-label={`Explore training in ${title}`}>
                   <ArrowUpRight size={20} />
                 </Link>
               </HoverCard>
@@ -148,26 +139,23 @@ export default function AboutPage() {
                 a practical next step.
               </p>
               <Link className="button button-dark" href="/contact">
-                Contac Us <ArrowRight size={16} />
+                Contact Us <ArrowRight size={16} />
               </Link>
             </div>
             <ol>
               <li>
-                <span>01</span>
                 <p>
                   <strong>Share your interest</strong>Tell us which area of
                   agriculture or cooperative work matters to you.
                 </p>
               </li>
               <li>
-                <span>02</span>
                 <p>
                   <strong>Explore together</strong>Review training and ways to
                   participate with the cooperative.
                 </p>
               </li>
               <li>
-                <span>03</span>
                 <p>
                   <strong>Take the next step</strong>Connect with the team about
                   membership or a programme enquiry.
@@ -257,21 +245,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-cta">
-        <div className="container about-cta-inner" data-reveal>
-          <div>
-            <Eyebrow light>Be part of the journey</Eyebrow>
-            <h2>
-              Let’s grow
-              <br />
-              <em>something together.</em>
-            </h2>
-          </div>
-          <ButtonLink href="/membership" variant="light">
-            Join the cooperative
-          </ButtonLink>
-        </div>
-      </section>
     </>
   );
 }

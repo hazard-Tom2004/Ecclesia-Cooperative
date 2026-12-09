@@ -85,28 +85,10 @@ export default function ContactPage() {
               <span>
                 <small>PROJECT SUPERVISOR</small>
                 <strong>Dr. Ngozi F. Anurudu</strong>
-                <span className="contact-subcopy">Room 310, Animal Science department, Faculty of Agriculture, University of Ibadan</span>
+                <span className="contact-subcopy">Room 310, Animal Science department, Faculty of Agriculture, University of Ibadan, Ibadan Oyo State</span>
               </span>
             </div>
           </div>
-        </div>
-      </section>
-      <section className="contact-note">
-        <div className="container contact-note-inner" data-reveal>
-          <div>
-            <Eyebrow light>Membership & programme enquiries</Eyebrow>
-            <h2>Not sure where to begin?</h2>
-            <p>
-              Tell us what you’re interested in and our team can help point you
-              in the right direction.
-            </p>
-          </div>
-          <a
-            className="button button-light"
-            href="mailto:ecclesiacooperative01@gmail.com?subject=Enquiry%20for%20Ecclesia"
-          >
-            Write to us <ArrowUpRight size={17} />
-          </a>
         </div>
       </section>
     </>

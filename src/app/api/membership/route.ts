@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   try {
     form = await request.formData();
   } catch {
-    return NextResponse.json({ message: "Please submit the membership form again." }, { status: 400 });
+    return NextResponse.json({ message: "Please submit the training application form again." }, { status: 400 });
   }
 
   // Quietly discard bot submissions caught by the honeypot.
@@ -146,9 +146,9 @@ export async function POST(request: Request) {
       from,
       to: recipient,
       replyTo: `${fullName} <${email}>`,
-      subject: `Membership application · ${fullName}`,
+      subject: `Training application · ${fullName}`,
       text: [
-        "New Ecclesia Cooperative membership application",
+        "New Ecclesia Cooperative training application",
         "",
         `Surname: ${surname}`,
         `First name: ${firstName}`,
@@ -196,7 +196,7 @@ export async function POST(request: Request) {
       ],
     });
     if (error) throw new Error(error.message);
-    return NextResponse.json({ message: "Thank you. Your membership application has been emailed to the Ecclesia team." }, { status: 201 });
+    return NextResponse.json({ message: "Thank you. Your training application has been emailed to the Ecclesia team." }, { status: 201 });
   } catch {
     return NextResponse.json({ message: "We couldn’t send your application right now. Please try again or contact Ecclesia by phone or email." }, { status: 503 });
   }

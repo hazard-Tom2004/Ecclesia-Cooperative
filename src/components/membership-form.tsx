@@ -134,7 +134,7 @@ export function MembershipForm() {
     <label className="application-consent"><input type="checkbox" name="agree_rules" required /><span>I agree to follow the rules and regulations of the management. <b>*</b></span></label>
     <label className="application-consent"><input type="checkbox" name="consent" required /><span>I agree that Ecclesia may review this application, including the information and documents I submit, and contact me about next steps. <b>*</b></span></label>
     <div className="honeypot-field" aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-    <button className="button button-dark submit-application" type="submit" disabled={submitting}>{submitting ? "Sending application…" : "Submit membership application"}<ArrowRight size={17} /></button>
+    <button className="button button-dark submit-application" type="submit" disabled={submitting}>{submitting ? "Sending application…" : "Submit training application"}<ArrowRight size={17} /></button>
     <p className="form-footnote">Fields marked * are required. Your details, passport photograph and proof of payment are emailed directly to Ecclesia and are not published on the website.</p>
   </form>;
 }
