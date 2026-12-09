@@ -32,13 +32,28 @@ Beyond his corporate and institutional leadership experience, Kenneth Osanebi pr
 9. Training and capacity building
 10. Farmer–Processor–Exporter Linkage and Market Access Facilitation`;
 
+const juwaldaProfile = `JUWALDA MULTI-SERVICES LIMITED
+Founder: Damilola Naomi Olawale
+
+Juwalda@yahoo.com
+08185054319
+08130305588
+
+She is an entrepreneur, businesswoman, and business strategist with a passion for business development, innovation, and value creation. She is the founder of Juwalda Multi-Services Limited, a diversified business with interests in agricultural produce and foodstuff supplies, groceries, frozen foods, market sourcing and procurement, catering, grills, and general merchandise.
+
+The company provides agricultural produce and foodstuff sourcing, product procurement, grocery supplies, personal shopping assistance, and other related services, with a commitment to quality, affordability, reliability, and customer satisfaction.
+
+Through its public-facing brand, Everything Juwalda, the business continues to explore opportunities, build strategic partnerships, and provide practical solutions that meet the needs of individuals and businesses.
+
+Our Philosophy:  God First, Service Always.`;
+
 function profileParagraphs(text: string) {
   return text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
 }
 
 function ProfileText({ text }: { text: string }) {
   return <div className="partner-profile-text">{profileParagraphs(text).map((line, index) => {
-    const heading = line === line.toUpperCase() || line === "Professional Consultancy Services";
+    const heading = line === line.toUpperCase() || line === "Professional Consultancy Services" || line.startsWith("Our Philosophy:");
     return heading ? <h3 key={index}>{line}</h3> : <p key={index}>{line}</p>;
   })}</div>;
 }
@@ -56,6 +71,10 @@ export default function PartnershipPage() {
         <details className="partner-card" data-reveal>
           <summary><span className="partner-avatar partner-avatar-gold" aria-hidden="true">KO</span><span className="partner-summary-copy"><small>AGRIBUSINESS · PROJECT CONSULTANCY</small><strong>Kenneth Otuniya Osanebi</strong><span>08027614579 · FPMA, FECB, FCE, MREI</span></span><span className="partner-expand" aria-hidden="true">+</span></summary>
           <ProfileText text={kennethProfile} />
+        </details>
+        <details className="partner-card" data-reveal>
+          <summary><span className="partner-avatar partner-avatar-gold" aria-hidden="true">DN</span><span className="partner-summary-copy"><small>FOUNDER · AGRICULTURE &amp; FOOD SERVICES</small><strong>Damilola Naomi Olawale</strong><span>Juwalda Multi-Services Limited · Everything Juwalda</span></span><span className="partner-expand" aria-hidden="true">+</span></summary>
+          <ProfileText text={juwaldaProfile} />
         </details>
       </div>
       <div className="partnership-contact" data-reveal><Eyebrow>Work with us</Eyebrow><h2>Do you want to partner with us?</h2><p>Contact us to discuss how we can work together.</p><a href="mailto:ecclesiacooperative01@gmail.com?subject=Partnership%20enquiry">ecclesiacooperative01@gmail.com</a></div>

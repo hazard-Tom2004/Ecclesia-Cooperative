@@ -4,6 +4,8 @@
 .partnership-intro > p { margin: 0 auto; max-width: 540px; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
 .partner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 22px; }
 .partner-card { overflow: hidden; border: 1px solid #173d2e1a; border-radius: 18px; background: #fff; box-shadow: 0 16px 46px #10271f0b; }
+.partner-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.partner-card:last-child:nth-child(odd) .partner-profile-text { max-width: 980px; margin-inline: auto; }
 .partner-card summary { display: flex; align-items: center; gap: 18px; padding: 26px; cursor: pointer; list-style: none; }
 .partner-card summary::-webkit-details-marker { display: none; }
 .partner-avatar { display: grid; flex: 0 0 68px; width: 68px; height: 68px; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #1c4935, #779a64); font-family: var(--serif); font-size: 1.4rem; }
