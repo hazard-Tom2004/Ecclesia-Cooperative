@@ -26,22 +26,31 @@ export function RevealObserver() {
       targets.forEach((el) => el.classList.add("is-visible"));
       return;
     }
-    const observer = new IntersectionObserver((entries) => {
+
+    const rootMargin = "0px 0px -36px 0px";
+
+    const reveal: IntersectionObserverCallback = (entries, obs) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const target = entry.target as HTMLElement;
-          const index = Number(target.dataset.revealIndex ?? 0);
-          target.classList.remove("reveal-pending");
-          target.classList.add("is-visible");
-          animations.push(animate(target, { opacity: [0, 1], y: [18, 0], filter: ["blur(4px)", "blur(0px)"] }, {
+        if (!entry.isIntersecting) return;
+        const target = entry.target as HTMLElement;
+        const index = Number(target.dataset.revealIndex ?? 0);
+        target.classList.remove("reveal-pending");
+        target.classList.add("is-visible");
+        animations.push(
+          animate(target, { opacity: [0, 1], y: [18, 0], filter: ["blur(4px)", "blur(0px)"] }, {
             duration: 0.7,
             delay: (index % 4) * 0.07,
             ease: [0.22, 0.7, 0.2, 1],
-          }));
-          observer.unobserve(entry.target);
-        }
+          })
+        );
+        obs.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    };
+
+    const observer = new IntersectionObserver(reveal, { threshold: 0.12, rootMargin });
+    // For elements taller than the viewport allows 12% to ever be visible
+    const tallObserver = new IntersectionObserver(reveal, { threshold: 0, rootMargin });
+
     targets.forEach((el, index) => {
       el.dataset.revealIndex = String(index);
       el.classList.remove("is-visible");
@@ -49,15 +58,20 @@ export function RevealObserver() {
       el.style.removeProperty("transform");
       el.style.removeProperty("filter");
       el.classList.add("reveal-pending");
-      observer.observe(el);
+
+      const tooTall = el.offsetHeight * 0.12 > (window.innerHeight - 36) * 0.8;
+      (tooTall ? tallObserver : observer).observe(el);
     });
+
     const onScroll = () => {
       document.querySelector(".site-header")?.classList.toggle("scrolled", window.scrollY > 12);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
     return () => {
       observer.disconnect();
+      tallObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       animations.forEach((animation) => animation.stop());
       targets.forEach((el) => {

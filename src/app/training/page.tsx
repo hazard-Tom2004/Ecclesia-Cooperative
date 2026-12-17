@@ -2,19 +2,12 @@ import type { Metadata } from "next";
 import { ArrowDown, Play } from "@/components/icons";
 import { MembershipForm } from "@/components/membership-form";
 import { Eyebrow } from "@/components/ui";
-import proposalPages from "@/content/training-proposal.json";
+import { TrainingProposalContent } from "@/components/training-proposal-content";
 import "../training.css";
 import "./training-content.css";
 import "../membership.css";
 
 export const metadata: Metadata = { title: "Training" };
-
-function paragraphsFromPage(page: string) {
-  return page
-    .split(/\n\s*\n/)
-    .map((block) => block.replace(/\s+/g, " ").trim())
-    .filter(Boolean);
-}
 
 export default function TrainingPage() {
   return (
@@ -68,34 +61,7 @@ export default function TrainingPage() {
         aria-labelledby="proposal-title"
       >
         <div className="container">
-          <div className="training-section-heading" data-reveal>
-            <Eyebrow>Practical Training Proposal</Eyebrow>
-            <h2 id="proposal-title">
-              Animal Production and Processing Vocational Training Scheme
-            </h2>
-            <p>
-              Department of Animal Science, University of Ibadan, in partnership
-              with Ecclesia Christian Agricultural Farmers Multipurpose
-              Cooperative Society Limited.
-            </p>
-          </div>
-          <div className="proposal-document">
-            {proposalPages.map((page, index) => (
-              <article className="proposal-page" key={index} data-reveal>
-                {paragraphsFromPage(page).map((paragraph, paragraphIndex) => {
-                  const heading =
-                    paragraph.length < 100 &&
-                    paragraph === paragraph.toUpperCase() &&
-                    /[A-Z]/.test(paragraph);
-                  return heading ? (
-                    <h3 key={paragraphIndex}>{paragraph}</h3>
-                  ) : (
-                    <p key={paragraphIndex}>{paragraph}</p>
-                  );
-                })}
-              </article>
-            ))}
-          </div>
+          <TrainingProposalContent />
         </div>
       </section>
 

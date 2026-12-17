@@ -4,6 +4,7 @@ out/
 build/
 *.log
 .env*
+.env.local
 !.env.example
 next-env.d.ts
 *.tsbuildinfo

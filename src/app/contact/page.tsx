@@ -90,6 +90,7 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+        <p className="container contact-recording-note">Please note that calls may be monitored and recorded for legal purposes.</p>
       </section>
     </>
   );

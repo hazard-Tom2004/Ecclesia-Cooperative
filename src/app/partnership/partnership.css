@@ -6,6 +6,19 @@
 .partner-card { overflow: hidden; border: 1px solid #173d2e1a; border-radius: 18px; background: #fff; box-shadow: 0 16px 46px #10271f0b; }
 .partner-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .partner-card:last-child:nth-child(odd) .partner-profile-text { max-width: 980px; margin-inline: auto; }
+.tobol-section { margin-top: 58px; padding: clamp(22px, 4vw, 40px); border: 1px solid #173d2e18; border-radius: 20px; background: linear-gradient(145deg, #fff, #f8f8f1); box-shadow: 0 16px 44px #10271f0b; }
+.tobol-heading { max-width: 700px; margin: 0 auto 28px; text-align: center; }
+.tobol-heading h2 { margin: 9px 0; color: var(--deep); font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+.tobol-heading p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.tobol-flyer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.tobol-flyer { position: relative; display: grid; min-height: 360px; place-items: center; overflow: hidden; padding: 16px; border: 1px solid #173d2e17; border-radius: 14px; background: #edf1e9; cursor: zoom-in; }
+.tobol-flyer img { display: block; width: 100%; height: 560px; object-fit: contain; transition: transform .35s ease; }
+.tobol-flyer:hover img { transform: scale(1.025); }
+.tobol-flyer > span { position: absolute; right: 14px; bottom: 14px; padding: 9px 13px; border: 1px solid #ffffff55; border-radius: 99px; color: #fff; background: #10271fd9; font-size: .8rem; font-weight: 650; }
+.tobol-lightbox { position: fixed; z-index: 1000; inset: 0; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 28px; background: #07140feF; }
+.tobol-lightbox > img { display: block; max-width: min(92vw, 1120px); max-height: 84vh; object-fit: contain; box-shadow: 0 18px 65px #0007; }
+.tobol-lightbox > a { color: #f5e5b7; font-size: .9rem; text-underline-offset: 4px; }
+.tobol-lightbox-close { position: absolute; top: 18px; right: 20px; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #ffffff75; border-radius: 50%; color: #fff; background: #ffffff18; cursor: pointer; }
 .partner-card summary { display: flex; align-items: center; gap: 18px; padding: 26px; cursor: pointer; list-style: none; }
 .partner-card summary::-webkit-details-marker { display: none; }
 .partner-avatar { display: grid; flex: 0 0 68px; width: 68px; height: 68px; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #1c4935, #779a64); font-family: var(--serif); font-size: 1.4rem; }
@@ -24,5 +37,5 @@
 .partnership-contact h2 { margin: 12px 0; color: var(--deep); font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
 .partnership-contact p { margin: 0 0 12px; color: var(--muted); font-size: 1.05rem; }
 .partnership-contact a { color: #315d42; font-size: 1.05rem; font-weight: 700; text-underline-offset: 4px; }
-@media (max-width: 760px) { .partner-grid { grid-template-columns: 1fr; } }
-@media (max-width: 460px) { .partner-card summary { gap: 12px; padding: 18px; } .partner-avatar { flex-basis: 54px; width: 54px; height: 54px; } .partner-summary-copy strong { font-size: 1.03rem; } .partner-profile-text { padding: 0 20px 22px; } }
+@media (max-width: 760px) { .partner-grid { grid-template-columns: 1fr; } .tobol-flyer-grid { grid-template-columns: 1fr; } .tobol-flyer img { height: auto; max-height: 700px; } }
+@media (max-width: 460px) { .partner-card summary { gap: 12px; padding: 18px; } .partner-avatar { flex-basis: 54px; width: 54px; height: 54px; } .partner-summary-copy strong { font-size: 1.03rem; } .partner-profile-text { padding: 0 20px 22px; } .tobol-section { padding: 20px 15px; } .tobol-flyer { min-height: 250px; padding: 8px; } .tobol-lightbox { padding: 14px; } }

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/ui";
+import { TobolGallery } from "@/components/tobol-gallery";
 import reginaldProfile from "@/content/reginald-profile.json";
 import "./partnership.css";
 
 export const metadata: Metadata = { title: "Partnership" };
 
-const kennethProfile = `Profile of Kenneth Osanebi | 08027614579 - FPMA, FECB, FCE, MREI
+const kennethProfile = `Email: osanebik@gmail.com
+No: 08156294247, 08027614579
+Profile of Kenneth Osanebi | 08027614579 - FPMA, FECB, FCE, MREI
 
 Kenneth Otuniya Osanebi is a seasoned professional with more than twenty-five years of experience across engineering, education, banking, agribusiness, project management, and warehouse operations. Kenneth Osanebi is a Mechanical Engineer by training, having graduated from Lagos State University in 1994. He has consistently demonstrated expertise in risk control, agribusiness finance, project monitoring, inventory management, and strategic operations, earning recognition for his leadership in diverse industries.
 
@@ -69,7 +72,7 @@ export default function PartnershipPage() {
           <ProfileText text={reginaldProfile} />
         </details>
         <details className="partner-card" data-reveal>
-          <summary><span className="partner-avatar partner-avatar-gold" aria-hidden="true">KO</span><span className="partner-summary-copy"><small>AGRIBUSINESS · PROJECT CONSULTANCY</small><strong>Kenneth Otuniya Osanebi</strong><span>08027614579 · FPMA, FECB, FCE, MREI</span></span><span className="partner-expand" aria-hidden="true">+</span></summary>
+          <summary><span className="partner-avatar partner-avatar-gold" aria-hidden="true">KO</span><span className="partner-summary-copy"><small>AGRIBUSINESS · PROJECT CONSULTANCY</small><strong>Kenneth Otuniya Osanebi</strong><span>osanebik@gmail.com · 08156294247 · 08027614579</span><span>FPMA, FECB, FCE, MREI</span></span><span className="partner-expand" aria-hidden="true">+</span></summary>
           <ProfileText text={kennethProfile} />
         </details>
         <details className="partner-card" data-reveal>
@@ -77,6 +80,7 @@ export default function PartnershipPage() {
           <ProfileText text={juwaldaProfile} />
         </details>
       </div>
+      <TobolGallery />
       <div className="partnership-contact" data-reveal><Eyebrow>Work with us</Eyebrow><h2>Do you want to partner with us?</h2><p>Contact us to discuss how we can work together.</p><a href="mailto:ecclesiacooperative01@gmail.com?subject=Partnership%20enquiry">ecclesiacooperative01@gmail.com</a></div>
     </div></section>
   </>;

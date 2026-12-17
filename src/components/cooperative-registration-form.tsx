@@ -78,7 +78,7 @@ export function CooperativeRegistrationForm() {
       <div className="form-field form-field-wide"><span className="upload-label">Passport photograph <b>*</b></span><label className={`upload-box${photoName ? " upload-box-selected" : ""}`} htmlFor="membership-photo"><span className="upload-icon"><Upload size={18} /></span><span><strong>{photoName || "Choose your passport photograph"}</strong><small>JPEG, PNG or WebP · 1.5 MB maximum</small></span><input id="membership-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required onChange={updatePhoto} aria-describedby="membership-photo-help" /></label><span className={`field-help${photoError ? " field-error" : ""}`} id="membership-photo-help" role={photoError ? "alert" : undefined}>{photoError || "The photograph will be included with your registration."}</span></div>
     </div>
     <div className="honeypot-field" aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-    <button className="button button-dark submit-application" type="submit" disabled={submitting}>{submitting ? "Sending registration…" : "Submit membership registration"}<ArrowRight size={17} /></button>
-    <p className="form-footnote">Fields marked * are required. Your registration and passport photograph will be sent to the Ecclesia team.</p>
+    <button className="button button-dark submit-application" type="submit" disabled={submitting}>{submitting ? "Sending request…" : "Submit membership application request"}<ArrowRight size={17} /></button>
+    <p className="form-footnote">You will be notified if your request for membership is successful.</p>
   </form>;
 }

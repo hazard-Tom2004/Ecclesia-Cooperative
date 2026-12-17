@@ -161,6 +161,19 @@ button {
 .nav-links > a:not(.nav-cta):hover {
   color: var(--leaf);
 }
+.nav-links > a[href="/payments-and-donations"] {
+  max-width: 145px;
+  line-height: 1.25;
+}
+.contact-recording-note {
+  margin-top: 28px;
+  margin-bottom: 0;
+  color: #a32626;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+}
 .nav-cta {
   height: 41px;
   padding: 0 16px;
@@ -1835,12 +1848,12 @@ button {
   margin-top: 27px;
   padding-top: 18px;
   border-top: 1px solid #deddd2;
-  font-size: 9px;
+  font-size: 13px;
   color: var(--muted);
 }
 .application-contact strong {
   color: #354338;
-  font-size: 10px;
+  font-size: 14px;
   margin-bottom: 2px;
 }
 .application-contact a {

@@ -5,7 +5,7 @@ import { Menu, X, Leaf, MapPin, Phone, Mail } from "@/components/icons";
 import { useState } from "react";
 
 const links = [
-  ["Home", "/"], ["About", "/about"], ["Training", "/training"], ["Partnership", "/partnership"], ["Advertisement", "/advertisement"], ["Contact", "/contact"], ["Membership", "/membership"],
+  ["Home", "/"], ["About", "/about"], ["Training", "/training"], ["Partnership", "/partnership"], ["Advertisement", "/advertisement"], ["Payments and Donations", "/payments-and-donations"], ["Contact", "/contact"], ["Membership", "/membership"],
 ] as const;
 
 const motto = "Wealth Creation, the Logical Conclusion of Animal Production";
