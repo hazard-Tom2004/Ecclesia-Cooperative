@@ -1,7 +1,7 @@
 const objectives = [
   "To produce an agricultural model that will achieve quick returns on investments by lowering external inputs.",
   "To develop repeatable, sustainable and profitable agricultural practices for animal (and particularly small ruminant) husbandry",
-  "To create a viable, sustainable, integrated agricultural models that can be adopted (with slight modifications) all across Nigeria.",
+  "To create viable, sustainable, integrated agricultural models that can be adopted (with slight modifications) all across Nigeria.",
   "To encourage animal husbandry (particularly goat farming) by already existing crop farmers and reduce the effects posed by intermittent gluts and scarcities on farmers by diversification of products and thus stabilize food prices.",
   "To promote rural development by encouraging agripreneurs to live on-farm",
   "To produce land owner agripreneurs by offering skills transfer and internship training, thereby promoting rural development and household livelihood.",
@@ -81,7 +81,7 @@ export function TrainingProposalContent() {
 
     <section className="proposal-section" data-reveal>
       <h3>PROJECT JUSTIFICATION</h3>
-      <p>The need to satisfy the legitimate desire of our less privilege citizens to be part of social networks and accepted as 'equals' with their counterparts who go in for formal education can be achieved by providing opportunity for a more practically oriented agricultural training in a University setting with a certificate of completion of training awarded to successful candidates. In addition, the outside posting to commercial farms will enable them to make necessary contacts and associations with people in the industry and off-takers of agricultural produce.</p>
+      <p>The need to satisfy the legitimate desire of our less privileged citizens to be part of social networks and accepted as 'equals' with their counterparts who go in for formal education can be achieved by providing opportunity for a more practically oriented agricultural training in a University setting with a certificate of completion of training awarded to successful candidates. In addition, the outside posting to commercial farms will enable them to make necessary contacts and associations with people in the industry and off-takers of agricultural produce.</p>
     </section>
 
     <section className="proposal-section" data-reveal>
