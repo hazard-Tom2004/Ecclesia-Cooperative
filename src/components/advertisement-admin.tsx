@@ -13,14 +13,18 @@ export function AdvertisementAdmin() {
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [imageError, setImageError] = useState("");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const loadImages = useCallback(async () => {
     try {
       const response = await fetch("/api/advertisements", { cache: "no-store" });
       const result = await response.json() as { advertisements?: AdvertisementAsset[] };
+      if (!response.ok) throw new Error("Could not load flyers. Please try again.");
       setImages(result.advertisements || []);
+      setImageError("");
     } catch {
-      setImages([]);
+      setImageError("Could not load flyers. Please try again.");
     }
   }, []);
 
@@ -92,6 +96,24 @@ export function AdvertisementAdmin() {
     setMessage("You’re signed out.");
   }
 
+  async function deleteFlyer(image: AdvertisementAsset) {
+    if (!window.confirm("Delete this flyer from Cloudinary and the public advertisement page?")) return;
+    setDeletingId(image.publicId);
+    setMessage("");
+    try {
+      const response = await fetch("/api/admin/advertisements", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ publicId: image.publicId }) });
+      const result = await response.json() as { message?: string };
+      if (!response.ok) throw new Error(result.message || "Could not delete this flyer.");
+      setImages((current) => current.filter((item) => item.publicId !== image.publicId));
+      setMessage("Flyer deleted.");
+      await loadImages();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not delete this flyer.");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   if (checking) return <div className="admin-state" aria-live="polite">Checking admin session…</div>;
 
   if (!authenticated) return <form className="admin-login-card" onSubmit={login}>
@@ -111,7 +133,8 @@ export function AdvertisementAdmin() {
       {message && <p className="admin-message" role="status">{message.startsWith("You’re signed in") ? <Check size={16} /> : null}{message}</p>}
     </form>
     <section className="admin-current-images"><div className="admin-images-heading"><div><span className="eyebrow">Cloudinary</span><h3>Uploaded flyers</h3></div><span>{images.length} images</span></div>
-      {images.length ? <div className="admin-image-grid">{images.map((image) => <a href={image.secureUrl} target="_blank" rel="noreferrer" key={image.publicId}><img src={image.secureUrl} alt="Uploaded advertisement flyer" /><span>{image.publicId.split("/").pop()}</span></a>)}</div> : <p className="admin-empty">No Cloudinary flyers found yet. Add your Cloudinary account credentials in .env.local to enable uploads.</p>}
+      {imageError && <p className="admin-message" role="alert">{imageError} <button type="button" onClick={() => void loadImages()}>Retry</button></p>}
+      {images.length ? <div className="admin-image-grid">{images.map((image) => <article key={image.publicId}><a href={image.secureUrl} target="_blank" rel="noreferrer"><img src={image.secureUrl} alt="Uploaded advertisement flyer" /><span>{image.publicId.split("/").pop()}</span></a><button className="admin-delete-flyer" type="button" disabled={deletingId !== null || busy} onClick={() => void deleteFlyer(image)}>{deletingId === image.publicId ? "Deleting…" : "Delete flyer"}</button></article>)}</div> : !imageError && <p className="admin-empty">No flyers uploaded yet.</p>}
     </section>
   </div>;
 }

@@ -23,13 +23,45 @@ function cloudinaryAuth(apiKey: string, apiSecret: string) {
 export async function listAdvertisementAssets(): Promise<AdvertisementAsset[]> {
   const config = cloudinaryConfig();
   if (!config) return [];
-  const url = new URL(`https://api.cloudinary.com/v1_1/${encodeURIComponent(config.cloudName)}/resources/image`);
-  url.searchParams.set("prefix", ADVERTISEMENT_FOLDER);
-  url.searchParams.set("max_results", "500");
-  const response = await fetch(url, { headers: { Authorization: cloudinaryAuth(config.apiKey, config.apiSecret) }, cache: "no-store" });
-  if (!response.ok) throw new Error("Cloudinary could not return the advertisement images.");
-  const result = await response.json() as { resources?: Array<{ public_id: string; secure_url: string; created_at: string; format: string }> };
-  return (result.resources || []).filter((resource) => resource.public_id.startsWith(`${ADVERTISEMENT_FOLDER}/`)).map((resource) => ({ publicId: resource.public_id, secureUrl: resource.secure_url, createdAt: resource.created_at, format: resource.format }));
+  const base = `https://api.cloudinary.com/v1_1/${encodeURIComponent(config.cloudName)}/resources`;
+  const headers = { Authorization: cloudinaryAuth(config.apiKey, config.apiSecret) };
+  type Resource = { public_id: string; secure_url: string; created_at: string; format: string; resource_type?: string };
+  const resources = new Map<string, Resource>();
+
+  async function collect(byFolder: boolean) {
+    let cursor: string | undefined;
+    do {
+      const url = new URL(`${base}/${byFolder ? "by_asset_folder" : "image/upload"}`);
+      url.searchParams.set(byFolder ? "asset_folder" : "prefix", byFolder ? ADVERTISEMENT_FOLDER : `${ADVERTISEMENT_FOLDER}/`);
+      url.searchParams.set("max_results", "500");
+      if (cursor) url.searchParams.set("next_cursor", cursor);
+      const response = await fetch(url, { headers, cache: "no-store" });
+      // Fixed-folder environments do not support the asset-folder endpoint.
+      if (byFolder && response.status === 404) return;
+      if (!response.ok) throw new Error("Cloudinary could not return the advertisement images.");
+      const result = await response.json() as { resources?: Resource[]; next_cursor?: string };
+      for (const resource of result.resources || []) {
+        if ((!resource.resource_type || resource.resource_type === "image") && resource.public_id && resource.secure_url) resources.set(resource.public_id, resource);
+      }
+      cursor = result.next_cursor;
+    } while (cursor);
+  }
+
+  await collect(true);
+  await collect(false);
+  return [...resources.values()].map((resource) => ({ publicId: resource.public_id, secureUrl: resource.secure_url, createdAt: resource.created_at, format: resource.format })).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export async function deleteAdvertisementImage(publicId: string) {
+  const config = cloudinaryConfig();
+  if (!config) throw new Error("Cloudinary is not configured.");
+  const advertisements = await listAdvertisementAssets();
+  if (!advertisements.some((asset) => asset.publicId === publicId)) throw new Error("Flyer not found.");
+  const url = new URL(`https://api.cloudinary.com/v1_1/${encodeURIComponent(config.cloudName)}/resources/image/upload`);
+  url.searchParams.append("public_ids[]", publicId);
+  const response = await fetch(url, { method: "DELETE", headers: { Authorization: cloudinaryAuth(config.apiKey, config.apiSecret) }, cache: "no-store" });
+  const result = await response.json() as { deleted?: Record<string, string> };
+  if (!response.ok || result.deleted?.[publicId] !== "deleted") throw new Error("Cloudinary could not delete this flyer.");
 }
 
 export async function uploadAdvertisementImage(file: File) {

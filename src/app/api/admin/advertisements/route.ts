@@ -1,12 +1,31 @@
 import { NextResponse } from "next/server";
 import { isAdminSessionValid, isSameOrigin } from "@/lib/admin-auth";
-import { uploadAdvertisementImage } from "@/lib/cloudinary";
+import { deleteAdvertisementImage, uploadAdvertisementImage } from "@/lib/cloudinary";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_IMAGE_SIZE = 10_000_000;
 const MAX_REQUEST_SIZE = 11_000_000;
+
+export async function DELETE(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json({ message: "Request rejected." }, { status: 403 });
+  if (!isAdminSessionValid(request)) return NextResponse.json({ message: "Sign in to delete flyers." }, { status: 401 });
+  let publicId: unknown;
+  try {
+    ({ publicId } = await request.json() as { publicId?: unknown });
+  } catch {
+    return NextResponse.json({ message: "Choose a flyer to delete." }, { status: 400 });
+  }
+  if (typeof publicId !== "string" || !publicId) return NextResponse.json({ message: "Choose a flyer to delete." }, { status: 400 });
+  try {
+    await deleteAdvertisementImage(publicId);
+    return NextResponse.json({ deleted: true });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "The flyer could not be deleted.";
+    return NextResponse.json({ message }, { status: message === "Flyer not found." ? 404 : 502 });
+  }
+}
 
 function isAllowedImage(bytes: Buffer, type: string) {
   if (type === "image/jpeg") return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
